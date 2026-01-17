@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  cognito_id: MyString
+  username: MyString
+  email: MyString
+
+two:
+  cognito_id: MyString
+  username: MyString
+  email: MyString
