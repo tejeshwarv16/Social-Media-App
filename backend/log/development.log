@@ -30,3 +30,360 @@ Migrating to CreateUsers (20260117172618)
   [1m[36mTRANSACTION (11.8ms)[0m  [1m[35mCOMMIT[0m
 [dotenv] Set [36mAWS_REGION[0m, [36mAWS_COGNITO_POOL_ID[0m, [36mAWS_COGNITO_CLIENT_ID[0m
 [dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mAWS_REGION[0m, [36mAWS_COGNITO_POOL_ID[0m, [36mAWS_COGNITO_CLIENT_ID[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mAWS_REGION[0m, [36mAWS_COGNITO_POOL_ID[0m, [36mAWS_COGNITO_CLIENT_ID[0m
+[dotenv] Loaded [33m.env[0m
+[dotenv] Set [36mAWS_REGION[0m, [36mAWS_COGNITO_POOL_ID[0m, [36mAWS_COGNITO_CLIENT_ID[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/" for 127.0.0.1 at 2026-01-18 00:07:39 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (2.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /home/ruby_dev/gems/gems/railties-7.1.6/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /home/ruby_dev/gems/gems/railties-7.1.6/lib/rails/templates/rails/welcome/index.html.erb (Duration: 0.7ms | Allocations: 580)
+Completed 200 OK in 335ms (Views: 70.1ms | ActiveRecord: 0.0ms | Allocations: 9996)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:11:50 +0530
+  
+AbstractController::ActionNotFound (The action 'me' could not be found for UsersController):
+  
+actionpack (7.1.6) lib/abstract_controller/base.rb:155:in `process'
+actionpack (7.1.6) lib/action_controller/metal.rb:227:in `dispatch'
+actionpack (7.1.6) lib/action_controller/metal.rb:309:in `dispatch'
+actionpack (7.1.6) lib/action_dispatch/routing/route_set.rb:49:in `dispatch'
+actionpack (7.1.6) lib/action_dispatch/routing/route_set.rb:32:in `serve'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:51:in `block in serve'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:131:in `block in find_routes'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:124:in `each'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:124:in `find_routes'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:32:in `serve'
+actionpack (7.1.6) lib/action_dispatch/routing/route_set.rb:882:in `call'
+rack (3.2.4) lib/rack/etag.rb:29:in `call'
+rack (3.2.4) lib/rack/conditional_get.rb:31:in `call'
+rack (3.2.4) lib/rack/head.rb:15:in `call'
+activerecord (7.1.6) lib/active_record/migration.rb:655:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/callbacks.rb:29:in `block in call'
+activesupport (7.1.6) lib/active_support/callbacks.rb:101:in `run_callbacks'
+actionpack (7.1.6) lib/action_dispatch/middleware/callbacks.rb:28:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/actionable_exceptions.rb:16:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/debug_exceptions.rb:29:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/show_exceptions.rb:31:in `call'
+railties (7.1.6) lib/rails/rack/logger.rb:37:in `call_app'
+railties (7.1.6) lib/rails/rack/logger.rb:24:in `block in call'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:139:in `block in tagged'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:39:in `tagged'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:139:in `tagged'
+activesupport (7.1.6) lib/active_support/broadcast_logger.rb:241:in `method_missing'
+railties (7.1.6) lib/rails/rack/logger.rb:24:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/remote_ip.rb:92:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/request_id.rb:28:in `call'
+rack (3.2.4) lib/rack/runtime.rb:24:in `call'
+activesupport (7.1.6) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:59:in `block in call'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:24:in `collect_events'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:58:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/static.rb:25:in `call'
+rack (3.2.4) lib/rack/sendfile.rb:131:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/host_authorization.rb:141:in `call'
+rack-cors (3.0.0) lib/rack/cors.rb:102:in `call'
+railties (7.1.6) lib/rails/engine.rb:536:in `call'
+puma (7.1.0) lib/puma/configuration.rb:300:in `call'
+puma (7.1.0) lib/puma/request.rb:101:in `block in handle_request'
+puma (7.1.0) lib/puma/thread_pool.rb:355:in `with_force_shutdown'
+puma (7.1.0) lib/puma/request.rb:100:in `handle_request'
+puma (7.1.0) lib/puma/server.rb:503:in `process_client'
+puma (7.1.0) lib/puma/server.rb:262:in `block in run'
+puma (7.1.0) lib/puma/thread_pool.rb:182:in `block in spawn_thread'
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:11:51 +0530
+  
+AbstractController::ActionNotFound (The action 'me' could not be found for UsersController):
+  
+actionpack (7.1.6) lib/abstract_controller/base.rb:155:in `process'
+actionpack (7.1.6) lib/action_controller/metal.rb:227:in `dispatch'
+actionpack (7.1.6) lib/action_controller/metal.rb:309:in `dispatch'
+actionpack (7.1.6) lib/action_dispatch/routing/route_set.rb:49:in `dispatch'
+actionpack (7.1.6) lib/action_dispatch/routing/route_set.rb:32:in `serve'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:51:in `block in serve'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:131:in `block in find_routes'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:124:in `each'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:124:in `find_routes'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:32:in `serve'
+actionpack (7.1.6) lib/action_dispatch/routing/route_set.rb:882:in `call'
+rack (3.2.4) lib/rack/etag.rb:29:in `call'
+rack (3.2.4) lib/rack/conditional_get.rb:31:in `call'
+rack (3.2.4) lib/rack/head.rb:15:in `call'
+activerecord (7.1.6) lib/active_record/migration.rb:655:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/callbacks.rb:29:in `block in call'
+activesupport (7.1.6) lib/active_support/callbacks.rb:101:in `run_callbacks'
+actionpack (7.1.6) lib/action_dispatch/middleware/callbacks.rb:28:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/actionable_exceptions.rb:16:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/debug_exceptions.rb:29:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/show_exceptions.rb:31:in `call'
+railties (7.1.6) lib/rails/rack/logger.rb:37:in `call_app'
+railties (7.1.6) lib/rails/rack/logger.rb:24:in `block in call'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:139:in `block in tagged'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:39:in `tagged'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:139:in `tagged'
+activesupport (7.1.6) lib/active_support/broadcast_logger.rb:241:in `method_missing'
+railties (7.1.6) lib/rails/rack/logger.rb:24:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/remote_ip.rb:92:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/request_id.rb:28:in `call'
+rack (3.2.4) lib/rack/runtime.rb:24:in `call'
+activesupport (7.1.6) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:59:in `block in call'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:24:in `collect_events'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:58:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/static.rb:25:in `call'
+rack (3.2.4) lib/rack/sendfile.rb:131:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/host_authorization.rb:141:in `call'
+rack-cors (3.0.0) lib/rack/cors.rb:102:in `call'
+railties (7.1.6) lib/rails/engine.rb:536:in `call'
+puma (7.1.0) lib/puma/configuration.rb:300:in `call'
+puma (7.1.0) lib/puma/request.rb:101:in `block in handle_request'
+puma (7.1.0) lib/puma/thread_pool.rb:355:in `with_force_shutdown'
+puma (7.1.0) lib/puma/request.rb:100:in `handle_request'
+puma (7.1.0) lib/puma/server.rb:503:in `process_client'
+puma (7.1.0) lib/puma/server.rb:262:in `block in run'
+puma (7.1.0) lib/puma/thread_pool.rb:182:in `block in spawn_thread'
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:11:56 +0530
+  
+AbstractController::ActionNotFound (The action 'me' could not be found for UsersController):
+  
+actionpack (7.1.6) lib/abstract_controller/base.rb:155:in `process'
+actionpack (7.1.6) lib/action_controller/metal.rb:227:in `dispatch'
+actionpack (7.1.6) lib/action_controller/metal.rb:309:in `dispatch'
+actionpack (7.1.6) lib/action_dispatch/routing/route_set.rb:49:in `dispatch'
+actionpack (7.1.6) lib/action_dispatch/routing/route_set.rb:32:in `serve'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:51:in `block in serve'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:131:in `block in find_routes'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:124:in `each'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:124:in `find_routes'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:32:in `serve'
+actionpack (7.1.6) lib/action_dispatch/routing/route_set.rb:882:in `call'
+rack (3.2.4) lib/rack/etag.rb:29:in `call'
+rack (3.2.4) lib/rack/conditional_get.rb:31:in `call'
+rack (3.2.4) lib/rack/head.rb:15:in `call'
+activerecord (7.1.6) lib/active_record/migration.rb:655:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/callbacks.rb:29:in `block in call'
+activesupport (7.1.6) lib/active_support/callbacks.rb:101:in `run_callbacks'
+actionpack (7.1.6) lib/action_dispatch/middleware/callbacks.rb:28:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/actionable_exceptions.rb:16:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/debug_exceptions.rb:29:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/show_exceptions.rb:31:in `call'
+railties (7.1.6) lib/rails/rack/logger.rb:37:in `call_app'
+railties (7.1.6) lib/rails/rack/logger.rb:24:in `block in call'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:139:in `block in tagged'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:39:in `tagged'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:139:in `tagged'
+activesupport (7.1.6) lib/active_support/broadcast_logger.rb:241:in `method_missing'
+railties (7.1.6) lib/rails/rack/logger.rb:24:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/remote_ip.rb:92:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/request_id.rb:28:in `call'
+rack (3.2.4) lib/rack/runtime.rb:24:in `call'
+activesupport (7.1.6) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:59:in `block in call'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:24:in `collect_events'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:58:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/static.rb:25:in `call'
+rack (3.2.4) lib/rack/sendfile.rb:131:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/host_authorization.rb:141:in `call'
+rack-cors (3.0.0) lib/rack/cors.rb:102:in `call'
+railties (7.1.6) lib/rails/engine.rb:536:in `call'
+puma (7.1.0) lib/puma/configuration.rb:300:in `call'
+puma (7.1.0) lib/puma/request.rb:101:in `block in handle_request'
+puma (7.1.0) lib/puma/thread_pool.rb:355:in `with_force_shutdown'
+puma (7.1.0) lib/puma/request.rb:100:in `handle_request'
+puma (7.1.0) lib/puma/server.rb:503:in `process_client'
+puma (7.1.0) lib/puma/server.rb:262:in `block in run'
+puma (7.1.0) lib/puma/thread_pool.rb:182:in `block in spawn_thread'
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:11:57 +0530
+  
+AbstractController::ActionNotFound (The action 'me' could not be found for UsersController):
+  
+actionpack (7.1.6) lib/abstract_controller/base.rb:155:in `process'
+actionpack (7.1.6) lib/action_controller/metal.rb:227:in `dispatch'
+actionpack (7.1.6) lib/action_controller/metal.rb:309:in `dispatch'
+actionpack (7.1.6) lib/action_dispatch/routing/route_set.rb:49:in `dispatch'
+actionpack (7.1.6) lib/action_dispatch/routing/route_set.rb:32:in `serve'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:51:in `block in serve'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:131:in `block in find_routes'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:124:in `each'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:124:in `find_routes'
+actionpack (7.1.6) lib/action_dispatch/journey/router.rb:32:in `serve'
+actionpack (7.1.6) lib/action_dispatch/routing/route_set.rb:882:in `call'
+rack (3.2.4) lib/rack/etag.rb:29:in `call'
+rack (3.2.4) lib/rack/conditional_get.rb:31:in `call'
+rack (3.2.4) lib/rack/head.rb:15:in `call'
+activerecord (7.1.6) lib/active_record/migration.rb:655:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/callbacks.rb:29:in `block in call'
+activesupport (7.1.6) lib/active_support/callbacks.rb:101:in `run_callbacks'
+actionpack (7.1.6) lib/action_dispatch/middleware/callbacks.rb:28:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/actionable_exceptions.rb:16:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/debug_exceptions.rb:29:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/show_exceptions.rb:31:in `call'
+railties (7.1.6) lib/rails/rack/logger.rb:37:in `call_app'
+railties (7.1.6) lib/rails/rack/logger.rb:24:in `block in call'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:139:in `block in tagged'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:39:in `tagged'
+activesupport (7.1.6) lib/active_support/tagged_logging.rb:139:in `tagged'
+activesupport (7.1.6) lib/active_support/broadcast_logger.rb:241:in `method_missing'
+railties (7.1.6) lib/rails/rack/logger.rb:24:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/remote_ip.rb:92:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/request_id.rb:28:in `call'
+rack (3.2.4) lib/rack/runtime.rb:24:in `call'
+activesupport (7.1.6) lib/active_support/cache/strategy/local_cache_middleware.rb:29:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:59:in `block in call'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:24:in `collect_events'
+actionpack (7.1.6) lib/action_dispatch/middleware/server_timing.rb:58:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/executor.rb:14:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/static.rb:25:in `call'
+rack (3.2.4) lib/rack/sendfile.rb:131:in `call'
+actionpack (7.1.6) lib/action_dispatch/middleware/host_authorization.rb:141:in `call'
+rack-cors (3.0.0) lib/rack/cors.rb:102:in `call'
+railties (7.1.6) lib/rails/engine.rb:536:in `call'
+puma (7.1.0) lib/puma/configuration.rb:300:in `call'
+puma (7.1.0) lib/puma/request.rb:101:in `block in handle_request'
+puma (7.1.0) lib/puma/thread_pool.rb:355:in `with_force_shutdown'
+puma (7.1.0) lib/puma/request.rb:100:in `handle_request'
+puma (7.1.0) lib/puma/server.rb:503:in `process_client'
+puma (7.1.0) lib/puma/server.rb:262:in `block in run'
+puma (7.1.0) lib/puma/thread_pool.rb:182:in `block in spawn_thread'
+[dotenv] Set [36mAWS_REGION[0m, [36mAWS_COGNITO_POOL_ID[0m, [36mAWS_COGNITO_CLIENT_ID[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:14:00 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (2.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/concerns/secured.rb:23:in `authenticate_request!'
+Filter chain halted as :authenticate_request! rendered or redirected
+Completed 401 Unauthorized in 337ms (Views: 0.3ms | ActiveRecord: 23.9ms | Allocations: 20508)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:14:01 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/concerns/secured.rb:23:in `authenticate_request!'
+Filter chain halted as :authenticate_request! rendered or redirected
+Completed 401 Unauthorized in 4ms (Views: 0.2ms | ActiveRecord: 0.2ms | Allocations: 891)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:14:06 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/concerns/secured.rb:23:in `authenticate_request!'
+Filter chain halted as :authenticate_request! rendered or redirected
+Completed 401 Unauthorized in 5ms (Views: 0.2ms | ActiveRecord: 0.3ms | Allocations: 802)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:14:06 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/concerns/secured.rb:23:in `authenticate_request!'
+Filter chain halted as :authenticate_request! rendered or redirected
+Completed 401 Unauthorized in 4ms (Views: 0.2ms | ActiveRecord: 0.2ms | Allocations: 802)
+
+
+[dotenv] Set [36mAWS_REGION[0m, [36mAWS_COGNITO_POOL_ID[0m, [36mAWS_COGNITO_CLIENT_ID[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:16:06 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mBEGIN[0m
+  ↳ app/controllers/secured.rb:25:in `authenticate_request!'
+  [1m[36mUser Create (5.7ms)[0m  [1m[32mINSERT INTO "users" ("cognito_id", "username", "email", "created_at", "updated_at") VALUES ($1, $2, $3, $4, $5) RETURNING "id"[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["username", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["email", nil], ["created_at", "2026-01-17 18:46:06.725860"], ["updated_at", "2026-01-17 18:46:06.725860"]]
+  ↳ app/controllers/secured.rb:25:in `authenticate_request!'
+  [1m[36mTRANSACTION (1.8ms)[0m  [1m[35mCOMMIT[0m
+  ↳ app/controllers/secured.rb:25:in `authenticate_request!'
+Completed 200 OK in 222ms (Views: 0.2ms | ActiveRecord: 19.8ms | Allocations: 58816)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:16:06 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+Completed 200 OK in 3ms (Views: 0.1ms | ActiveRecord: 0.3ms | Allocations: 999)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:25:19 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+Completed 200 OK in 17ms (Views: 0.2ms | ActiveRecord: 5.4ms | Allocations: 4378)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:25:20 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+Completed 200 OK in 16ms (Views: 0.1ms | ActiveRecord: 0.2ms | Allocations: 797)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:26:31 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+Completed 200 OK in 4ms (Views: 0.2ms | ActiveRecord: 0.4ms | Allocations: 799)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:26:31 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.2ms | Allocations: 778)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:27:16 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+Completed 200 OK in 5ms (Views: 0.2ms | ActiveRecord: 0.4ms | Allocations: 778)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:27:16 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.3ms | Allocations: 778)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:29:17 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+Completed 200 OK in 9ms (Views: 0.3ms | ActiveRecord: 0.4ms | Allocations: 778)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:29:18 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.2ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.2ms | Allocations: 778)
+
+
+[dotenv] Set [36mAWS_REGION[0m, [36mAWS_COGNITO_POOL_ID[0m, [36mAWS_COGNITO_CLIENT_ID[0m
+[dotenv] Loaded [33m.env[0m
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:31:24 +0530
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+Completed 200 OK in 220ms (Views: 0.2ms | ActiveRecord: 9.2ms | Allocations: 56251)
+
+
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 00:31:24 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.3ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+Completed 200 OK in 4ms (Views: 0.1ms | ActiveRecord: 0.3ms | Allocations: 965)
+
+
