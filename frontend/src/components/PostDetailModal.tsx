@@ -1,84 +1,78 @@
 import { useState } from 'react';
 import client from '../lib/api';
 
-interface Post {
-  id: number;
-  title: string;
-  image_url: string;
-}
+export default function PostDetailModal({ post, currentUser, onClose, onUpdate }: any) {
+  const [isLiked, setIsLiked] = useState(post.liked_by_me);
+  const [likesCount, setLikesCount] = useState(post.likes_count);
+  const [commentText, setCommentText] = useState('');
 
-export default function PostDetailModal({ post, onClose, onUpdate }: { post: Post, onClose: () => void, onUpdate: () => void }) {
-  const [isEditing, setIsEditing] = useState(false);
-  const [newTitle, setNewTitle] = useState(post.title);
-
-  const handleDelete = async () => {
-    if (!window.confirm("Are you sure you want to delete this post?")) return;
+  const handleToggleLike = async () => {
     try {
-      await client.delete(`/posts/${post.id}`);
-      onUpdate(); // Refresh the list
-      onClose();  // Close modal
-    } catch (err) {
-      console.error("Delete failed:", err);
-    }
+      const response = await client.post(`/posts/${post.id}/toggle_like`);
+      setIsLiked(response.data.liked);
+      setLikesCount(response.data.likes_count);
+      onUpdate(); // Update background feed
+    } catch (err) { console.error(err); }
   };
 
-  const handleUpdate = async () => {
+  const handleAddComment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!commentText.trim()) return;
     try {
-      await client.patch(`/posts/${post.id}`, { title: newTitle });
-      setIsEditing(false);
-      onUpdate();
-    } catch (err) {
-      console.error("Update failed:", err);
-    }
+      await client.post(`/posts/${post.id}/comments`, { body: commentText });
+      setCommentText('');
+      onUpdate(); // Refresh the full post data with new comment
+    } catch (err) { console.error(err); }
   };
 
   return (
-    <div style={{
-      position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-      backgroundColor: 'rgba(0,0,0,0.85)', display: 'flex',
-      justifyContent: 'center', alignItems: 'center', zIndex: 2000
-    }}>
-      <div style={{
-        background: '#1a1a1a', color: 'white', padding: '30px',
-        borderRadius: '15px', maxWidth: '600px', width: '90%',
-        position: 'relative', boxShadow: '0 10px 30px rgba(0,0,0,0.5)'
-      }}>
-        <button onClick={onClose} style={{
-          position: 'absolute', top: '15px', right: '15px',
-          background: 'none', border: 'none', color: 'white',
-          fontSize: '24px', cursor: 'pointer'
-        }}>×</button>
+    <div style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.9)', display: 'flex', justifyContent: 'center', alignItems: 'center', zIndex: 2000 }}>
+      <div style={{ background: '#1a1a1a', color: 'white', borderRadius: '15px', width: '90%', maxWidth: '900px', display: 'flex', height: '80vh' }}>
+        
+        {/* Left: Big Image */}
+        <div style={{ flex: 1.5, background: '#000', display: 'flex', alignItems: 'center' }}>
+          <img src={post.image_url} style={{ width: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+        </div>
 
-        {post.image_url ? (
-          <img src={post.image_url} style={{ width: '100%', borderRadius: '10px', maxHeight: '400px', objectFit: 'contain' }} alt={post.title} />
-        ) : (
-          <div style={{ height: '200px', background: '#333', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            No Image Found
+        {/* Right: Interaction Panel */}
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', borderLeft: '1px solid #333' }}>
+          <div style={{ padding: '20px', borderBottom: '1px solid #333' }}>
+            <h3>{post.title}</h3>
+            <p style={{ color: '#888', margin: 0 }}>Posted by {post.author}</p>
           </div>
-        )}
 
-        <div style={{ marginTop: '20px' }}>
-          {isEditing ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <input 
-                value={newTitle} 
-                onChange={(e) => setNewTitle(e.target.value)} 
-                style={{ padding: '10px', borderRadius: '5px', border: '1px solid #444', background: '#333', color: 'white' }} 
-              />
-              <div style={{ display: 'flex', gap: '10px' }}>
-                <button onClick={handleUpdate} style={{ flex: 1, padding: '10px', background: '#28a745', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>Save Changes</button>
-                <button onClick={() => setIsEditing(false)} style={{ padding: '10px', background: '#666', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' }}>Cancel</button>
+          {/* Social Buttons Section */}
+          <div style={{ padding: '15px 20px', borderBottom: '1px solid #333', display: 'flex', gap: '20px' }}>
+            <button onClick={handleToggleLike} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: '20px', display: 'flex', alignItems: 'center', gap: '5px', color: 'white' }}>
+              {isLiked ? '❤️' : '🤍'} <span style={{fontSize: '14px'}}>{likesCount}</span>
+            </button>
+            <span style={{ fontSize: '20px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+              💬 <span style={{fontSize: '14px'}}>{post.comments?.length || 0}</span>
+            </span>
+          </div>
+
+          {/* Comments List Section */}
+          <div style={{ flex: 1, overflowY: 'auto', padding: '20px' }}>
+            {post.comments?.map((c: any) => (
+              <div key={c.id} style={{ marginBottom: '15px', borderBottom: '1px solid #222', paddingBottom: '8px' }}>
+                <strong style={{ fontSize: '13px', color: '#007bff' }}>{c.author}</strong>
+                <p style={{ margin: '4px 0 0 0', fontSize: '14px' }}>{c.body}</p>
               </div>
-            </div>
-          ) : (
-            <div>
-              <h2 style={{ marginBottom: '20px' }}>{post.title}</h2>
-              <div style={{ display: 'flex', gap: '15px' }}>
-                <button onClick={() => setIsEditing(true)} style={{ flex: 1, padding: '10px', background: '#ffc107', color: 'black', border: 'none', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold' }}>Edit Caption</button>
-                <button onClick={handleDelete} style={{ flex: 1, padding: '10px', background: '#dc3545', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer', fontWeight: 'bold' }}>Delete Post</button>
-              </div>
-            </div>
-          )}
+            ))}
+          </div>
+
+          {/* Add Comment Section */}
+          <form onSubmit={handleAddComment} style={{ padding: '20px', borderTop: '1px solid #333', display: 'flex', gap: '10px' }}>
+            <input 
+              value={commentText}
+              onChange={(e) => setCommentText(e.target.value)}
+              placeholder="Write a comment..."
+              style={{ flex: 1, padding: '10px', borderRadius: '5px', background: '#333', border: 'none', color: 'white' }}
+            />
+            <button type="submit" style={{ padding: '10px 15px', background: '#007bff', color: 'white', border: 'none', borderRadius: '5px', fontWeight: 'bold' }}>Post</button>
+          </form>
+
+          <button onClick={onClose} style={{ padding: '15px', background: '#222', border: 'none', color: 'white', borderBottomRightRadius: '15px' }}>Close Window</button>
         </div>
       </div>
     </div>

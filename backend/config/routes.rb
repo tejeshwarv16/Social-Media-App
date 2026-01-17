@@ -1,12 +1,20 @@
 Rails.application.routes.draw do
-  resources :posts
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
+  # 1. Health Check
   # Can be used by load balancers and uptime monitors to verify that the app is live.
-  get '/users/me', to: 'users#me'
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Defines the root path route ("/")
+  # 2. User Authentication & Profile
+  # get '/api/users/me' is handled via the Nginx proxy
+  get '/users/me', to: 'users#me'
+
+  # 3. Post Resources & Social Interactions
+  resources :posts do
+    member do
+      post 'toggle_like' # For Milestone 7 Likes
+    end
+    # Nested resource for Milestone 7 Comments
+    resources :comments, only: [:create] 
+  end
+  # Defines the root path route ("/") if needed later
   # root "posts#index"
 end

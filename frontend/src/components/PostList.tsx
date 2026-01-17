@@ -2,82 +2,49 @@ import { useEffect, useState } from 'react';
 import client from '../lib/api';
 import PostDetailModal from './PostDetailModal';
 
-interface Post {
-  id: number;
-  title: string;
-  image_url: string;
-}
-
-export default function PostList({ refreshTrigger }: { refreshTrigger: number }) {
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [selectedPost, setSelectedPost] = useState<Post | null>(null);
-  const [loading, setLoading] = useState(true);
+export default function PostList({ refreshTrigger, currentUser }: { refreshTrigger: number, currentUser: any }) {
+  const [posts, setPosts] = useState<any[]>([]);
+  const [selectedPost, setSelectedPost] = useState<any>(null);
 
   const fetchPosts = async () => {
     try {
       const response = await client.get('/posts');
       setPosts(response.data);
-    } catch (error) {
-      console.error("Error fetching posts:", error);
-    } finally {
-      setLoading(false);
-    }
+    } catch (error) { console.error(error); }
   };
 
-  useEffect(() => {
-    fetchPosts();
-  }, [refreshTrigger]);
-
-  if (loading) return <p style={{ textAlign: 'center' }}>Loading your feed...</p>;
+  useEffect(() => { fetchPosts(); }, [refreshTrigger]);
 
   return (
-    <div style={{ 
-      display: 'grid', 
-      gap: '20px', 
-      gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-      paddingBottom: '50px'
-    }}>
+    <div style={{ display: 'grid', gap: '20px', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))' }}>
       {posts.map((post) => (
         <div 
           key={post.id} 
-          onClick={() => setSelectedPost(post)} 
-          style={{ 
-            cursor: 'pointer', 
-            border: '1px solid #333', 
-            borderRadius: '12px', 
-            overflow: 'hidden', 
-            background: '#1a1a1a',
-            transition: 'transform 0.2s',
-          }}
-          onMouseEnter={(e) => e.currentTarget.style.transform = 'scale(1.02)'}
-          onMouseLeave={(e) => e.currentTarget.style.transform = 'scale(1)'}
+          style={{ cursor: 'pointer', border: '1px solid #333', borderRadius: '12px', background: '#1a1a1a', overflow: 'hidden' }}
+          onClick={() => setSelectedPost(post)}
         >
-          <div style={{ width: '100%', height: '180px', background: '#222' }}>
-            {post.image_url ? (
-              <img src={post.image_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt={post.title} />
-            ) : (
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', color: '#666' }}>No Image</div>
-            )}
-          </div>
-          <div style={{ padding: '12px', borderTop: '1px solid #333' }}>
-            <p style={{ margin: 0, fontSize: '14px', fontWeight: 500, color: '#eee' }}>{post.title}</p>
+          <img src={post.image_url} style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
+          <div style={{ padding: '12px' }}>
+            <p style={{ margin: '0 0 8px 0', fontWeight: 'bold' }}>{post.title}</p>
+            <div style={{ display: 'flex', justifyContent: 'space-between', color: '#888', fontSize: '13px' }}>
+              <span>by {post.author}</span>
+              <div>
+                <span>❤️ {post.likes_count}</span> &nbsp;
+                <span>💬 {post.comments?.length || 0}</span>
+              </div>
+            </div>
           </div>
         </div>
       ))}
 
-      {/* Pop-up Modal */}
       {selectedPost && (
         <PostDetailModal 
           post={selectedPost} 
+          currentUser={currentUser}
           onClose={() => setSelectedPost(null)} 
-          onUpdate={() => {
-            fetchPosts(); 
-            setSelectedPost(null);
-          }} 
+          onUpdate={fetchPosts} 
         />
       )}
-
-      {posts.length === 0 && <p style={{ gridColumn: '1/-1', textAlign: 'center', color: '#666' }}>No posts yet. Upload your first photo above!</p>}
     </div>
   );
 }

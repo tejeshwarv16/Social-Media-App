@@ -1,13 +1,11 @@
 class User < ApplicationRecord
+  # Existing auth logic
   has_many :posts, dependent: :destroy
-  # Validations
-  validates :username, presence: true, uniqueness: true
-  validates :email, presence: true, uniqueness: true
   
-  # The critical link to AWS
+  # Milestone 7: Social Associations
+  has_many :likes, dependent: :destroy
+  has_many :comments, dependent: :destroy
+  
   validates :cognito_id, presence: true, uniqueness: true
-  
-  # Associations (We will add these later, but good to know)
-  # has_many :posts
-  # has_many :purchases
+  validates :email, presence: true, uniqueness: true
 end
