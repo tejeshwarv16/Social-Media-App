@@ -1,0 +1,14 @@
+# IDEs
+.vscode/
+.idea/
+.DS_Store
+
+# Terraform
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# Environment Variables
+.env
+master.key
