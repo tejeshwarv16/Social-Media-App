@@ -2,62 +2,60 @@ import { useEffect, useState } from 'react';
 import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import client from './lib/api'; 
+import CreatePost from './components/CreatePost'; 
+import PostList from './components/PostList';
 
-// --- 1. The Dashboard Component (Handles the Logic) ---
-// We move the hooks (useState, useEffect) here so they are "Top Level"
 function Dashboard({ user, signOut }: { user: any, signOut: any }) {
   const [backendData, setBackendData] = useState<any>(null);
+  // This state acts as a signal. When it changes (increments), the PostList re-fetches.
+  const [refreshFeed, setRefreshFeed] = useState(0); 
+
+  const fetchBackendData = async () => {
+    try {
+      const response = await client.get('/users/me');
+      setBackendData(response.data.user);
+    } catch (error) {
+      console.error("Error connecting to Rails:", error);
+    }
+  };
 
   useEffect(() => {
-    const fetchBackendData = async () => {
-      try {
-        const response = await client.get('/users/me');
-        setBackendData(response.data.user);
-        console.log("Response from Rails:", response.data);
-      } catch (error) {
-        console.error("Error connecting to Rails:", error);
-      }
-    };
-
     fetchBackendData();
-  }, []); // Run once on mount
+  }, []);
 
   return (
-    <div style={{ padding: '40px', fontFamily: 'system-ui', maxWidth: '600px', margin: '0 auto' }}>
-      <h1>The Bridge is Working! 🌉</h1>
-      
-      <div style={{ marginTop: '20px', padding: '20px', border: '1px solid #ccc', borderRadius: '8px' }}>
-        <h3>AWS Cognito Info:</h3>
-        <p><strong>Username:</strong> {user?.username}</p>
+    <div style={{ padding: '40px', fontFamily: 'system-ui', maxWidth: '800px', margin: '0 auto' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
+        <h1>Social Platform 🚀</h1>
+        <div style={{display: 'flex', gap: '10px', alignItems: 'center'}}>
+          <span>Hello, {user?.username}</span>
+          <button onClick={signOut} style={{ padding: '5px 10px', cursor: 'pointer' }}>Sign Out</button>
+        </div>
       </div>
 
-      <div style={{ marginTop: '20px', padding: '20px', background: '#e3f2fd', borderRadius: '8px' }}>
-        <h3>Rails Database Info:</h3>
-        {backendData ? (
-          <div>
-            <p><strong>Database ID:</strong> {backendData.id}</p>
-            <p><strong>Email:</strong> {backendData.email}</p>
-            <p><strong>Cognito Link:</strong> {backendData.cognito_id}</p>
-            <p style={{color: 'green', fontWeight: 'bold'}}>✅ Connected successfully</p>
-          </div>
-        ) : (
-          <p>Connecting to backend... (If this takes too long, check Console)</p>
-        )}
-      </div>
+      {/* 1. The Upload Form */}
+      {/* When a post is created, we increment the number to tell PostList to reload */}
+      <CreatePost onPostCreated={() => setRefreshFeed(prev => prev + 1)} />
 
-      <button onClick={signOut} style={{ marginTop: '20px', padding: '10px 20px', background: 'black', color: 'white', border: 'none', cursor: 'pointer' }}>
-        Sign out
-      </button>
+      <hr style={{ margin: '30px 0', border: 'none', borderTop: '1px solid #eee' }} />
+
+      {/* 2. The Feed */}
+      <h3>Recent Posts</h3>
+      {/* We pass the trigger number down to the component */}
+      <PostList refreshTrigger={refreshFeed} />
+
+      {/* 3. Debug Info */}
+      <div style={{ marginTop: '40px', padding: '10px', background: '#f5f5f5', fontSize: '12px', color: '#666', borderRadius: '4px' }}>
+        Status: {backendData ? `✅ Connected to DB (ID: ${backendData.id})` : 'Connecting to database...'}
+      </div>
     </div>
   );
 }
 
-// --- 2. The Main App Component (Handles the Auth Wrapper) ---
 function App() {
   return (
     <Authenticator>
       {({ signOut, user }) => (
-        // We pass the user and signOut function to our new component
         <Dashboard user={user} signOut={signOut} />
       )}
     </Authenticator>
