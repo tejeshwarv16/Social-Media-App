@@ -4125,3 +4125,92 @@ Completed 200 OK in 19ms (Views: 0.3ms | ActiveRecord: 0.6ms | Allocations: 1711
 Completed 200 OK in 119ms (Views: 0.5ms | ActiveRecord: 11.1ms | Allocations: 13724)
 
 
+Started GET "/posts" for 127.0.0.1 at 2026-01-18 04:13:02 +0530
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 04:13:02 +0530
+Processing by PostsController#index as HTML
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+  [1m[36mPost Load (1.1ms)[0m  [1m[34mSELECT "posts".* FROM "posts" ORDER BY "posts"."created_at" DESC[0m
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mActiveStorage::Attachment Load (1.4ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_type" = $1 AND "active_storage_attachments"."name" = $2 AND "active_storage_attachments"."record_id" IN ($3, $4)[0m  [["record_type", "Post"], ["name", "image"], ["record_id", 11], ["record_id", 10]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mActiveStorage::Blob Load (0.6ms)[0m  [1m[34mSELECT "active_storage_blobs".* FROM "active_storage_blobs" WHERE "active_storage_blobs"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mUser Load (0.9ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  [1m[36mActiveStorage::VariantRecord Load (2.0ms)[0m  [1m[34mSELECT "active_storage_variant_records".* FROM "active_storage_variant_records" WHERE "active_storage_variant_records"."blob_id" = $1[0m  [["blob_id", 6]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+Completed 200 OK in 45ms (Views: 0.3ms | ActiveRecord: 19.4ms | Allocations: 10197)
+
+
+  [1m[36mActiveStorage::Attachment Load (0.5ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_type" = $1 AND "active_storage_attachments"."name" = $2 AND "active_storage_attachments"."record_id" = $3[0m  [["record_type", "ActiveStorage::Blob"], ["name", "preview_image"], ["record_id", 6]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mUser Load (0.8ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN ($1, $2)[0m  [["id", 1], ["id", 2]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mLike Load (1.0ms)[0m  [1m[34mSELECT "likes".* FROM "likes" WHERE "likes"."post_id" IN ($1, $2)[0m  [["post_id", 11], ["post_id", 10]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mComment Load (0.9ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."post_id" IN ($1, $2)[0m  [["post_id", 11], ["post_id", 10]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mUser Load (0.4ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 2]]
+Started GET "/users/me" for 127.0.0.1 at 2026-01-18 04:13:02 +0530
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mLike Count (0.7ms)[0m  [1m[34mSELECT COUNT(*) FROM "likes" WHERE "likes"."post_id" = $1[0m  [["post_id", 11]]
+  ↳ app/controllers/posts_controller.rb:17:in `block in index'
+  [1m[36mLike Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "likes" WHERE "likes"."post_id" = $1 AND "likes"."user_id" = $2 LIMIT $3[0m  [["post_id", 11], ["user_id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/posts_controller.rb:18:in `block in index'
+  [1m[36mLike Count (2.8ms)[0m  [1m[34mSELECT COUNT(*) FROM "likes" WHERE "likes"."post_id" = $1[0m  [["post_id", 10]]
+  ↳ app/controllers/posts_controller.rb:17:in `block in index'
+  [1m[36mLike Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "likes" WHERE "likes"."post_id" = $1 AND "likes"."user_id" = $2 LIMIT $3[0m  [["post_id", 10], ["user_id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/posts_controller.rb:18:in `block in index'
+Completed 200 OK in 145ms (Views: 0.5ms | ActiveRecord: 36.5ms | Allocations: 20819)
+
+
+Started GET "/posts" for 127.0.0.1 at 2026-01-18 04:13:02 +0530
+Processing by UsersController#me as HTML
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+Completed 200 OK in 7ms (Views: 0.2ms | ActiveRecord: 0.5ms | Allocations: 785)
+
+
+Processing by PostsController#index as HTML
+  [1m[36mUser Load (0.6ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."cognito_id" = $1 LIMIT $2[0m  [["cognito_id", "d1935dda-f071-705b-a4a2-9e518ea39c86"], ["LIMIT", 1]]
+  ↳ app/controllers/secured.rb:21:in `authenticate_request!'
+  [1m[36mPost Load (0.6ms)[0m  [1m[34mSELECT "posts".* FROM "posts" ORDER BY "posts"."created_at" DESC[0m
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mActiveStorage::Attachment Load (0.6ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_type" = $1 AND "active_storage_attachments"."name" = $2 AND "active_storage_attachments"."record_id" IN ($3, $4)[0m  [["record_type", "Post"], ["name", "image"], ["record_id", 11], ["record_id", 10]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mActiveStorage::Blob Load (0.7ms)[0m  [1m[34mSELECT "active_storage_blobs".* FROM "active_storage_blobs" WHERE "active_storage_blobs"."id" = $1[0m  [["id", 6]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mActiveStorage::VariantRecord Load (0.7ms)[0m  [1m[34mSELECT "active_storage_variant_records".* FROM "active_storage_variant_records" WHERE "active_storage_variant_records"."blob_id" = $1[0m  [["blob_id", 6]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mActiveStorage::Attachment Load (0.5ms)[0m  [1m[34mSELECT "active_storage_attachments".* FROM "active_storage_attachments" WHERE "active_storage_attachments"."record_type" = $1 AND "active_storage_attachments"."name" = $2 AND "active_storage_attachments"."record_id" = $3[0m  [["record_type", "ActiveStorage::Blob"], ["name", "preview_image"], ["record_id", 6]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mUser Load (0.7ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" IN ($1, $2)[0m  [["id", 1], ["id", 2]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mLike Load (0.5ms)[0m  [1m[34mSELECT "likes".* FROM "likes" WHERE "likes"."post_id" IN ($1, $2)[0m  [["post_id", 11], ["post_id", 10]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mComment Load (0.6ms)[0m  [1m[34mSELECT "comments".* FROM "comments" WHERE "comments"."post_id" IN ($1, $2)[0m  [["post_id", 11], ["post_id", 10]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mUser Load (0.5ms)[0m  [1m[34mSELECT "users".* FROM "users" WHERE "users"."id" = $1[0m  [["id", 2]]
+  ↳ app/controllers/posts_controller.rb:9:in `map'
+  [1m[36mLike Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "likes" WHERE "likes"."post_id" = $1[0m  [["post_id", 11]]
+  ↳ app/controllers/posts_controller.rb:17:in `block in index'
+  [1m[36mLike Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "likes" WHERE "likes"."post_id" = $1 AND "likes"."user_id" = $2 LIMIT $3[0m  [["post_id", 11], ["user_id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/posts_controller.rb:18:in `block in index'
+  [1m[36mLike Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) FROM "likes" WHERE "likes"."post_id" = $1[0m  [["post_id", 10]]
+  ↳ app/controllers/posts_controller.rb:17:in `block in index'
+  [1m[36mLike Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "likes" WHERE "likes"."post_id" = $1 AND "likes"."user_id" = $2 LIMIT $3[0m  [["post_id", 10], ["user_id", 2], ["LIMIT", 1]]
+  ↳ app/controllers/posts_controller.rb:18:in `block in index'
+Completed 200 OK in 83ms (Views: 0.8ms | ActiveRecord: 8.0ms | Allocations: 12224)
+
+
+Started GET "/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6NiwicHVyIjoiYmxvYl9pZCJ9fQ==--74d5b4b342a2b422c4607b2670f679a263bb29c0/Tejes%20adhes%20designs%20pongal%202026.jpg" for 127.0.0.1 at 2026-01-18 04:13:03 +0530
+Processing by ActiveStorage::Blobs::RedirectController#show as JPEG
+  Parameters: {"signed_id"=>"eyJfcmFpbHMiOnsiZGF0YSI6NiwicHVyIjoiYmxvYl9pZCJ9fQ==--74d5b4b342a2b422c4607b2670f679a263bb29c0", "filename"=>"Tejes adhes designs pongal 2026"}
+  [1m[36mActiveStorage::Blob Load (0.6ms)[0m  [1m[34mSELECT "active_storage_blobs".* FROM "active_storage_blobs" WHERE "active_storage_blobs"."id" = $1 LIMIT $2[0m  [["id", 6], ["LIMIT", 1]]
+[36m  S3 Storage (380.5ms) [0m[34mGenerated URL for file at key: tnpekwvgxelqtxxu10x0g9jklj06 (https://social-platform-media-tejes-2026.s3.ap-south-1.amazonaws.com/tnpekwvgxelqtxxu10x0g9jklj06?response-content-disposition=inline%3B%20filename%3D%22Tejes%20adhes%20designs%20pongal%202026.jpg%22%3B%20filename%2A%3DUTF-8%27%27Tejes%2520adhes%2520designs%2520pongal%25202026.jpg&response-content-type=image%2Fjpeg&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA2NK3X3EWDOOOKJRE%2F20260117%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20260117T224304Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=2656a052ff00ddbf350c9c5e47d98ff16e7a804fa6636d94cf60bb74d30e8fae)[0m
+Redirected to https://social-platform-media-tejes-2026.s3.ap-south-1.amazonaws.com/tnpekwvgxelqtxxu10x0g9jklj06?response-content-disposition=inline%3B%20filename%3D%22Tejes%20adhes%20designs%20pongal%202026.jpg%22%3B%20filename%2A%3DUTF-8%27%27Tejes%2520adhes%2520designs%2520pongal%25202026.jpg&response-content-type=image%2Fjpeg&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA2NK3X3EWDOOOKJRE%2F20260117%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20260117T224304Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Signature=2656a052ff00ddbf350c9c5e47d98ff16e7a804fa6636d94cf60bb74d30e8fae
+Completed 302 Found in 686ms (ActiveRecord: 0.6ms | Allocations: 20739)
+
+
